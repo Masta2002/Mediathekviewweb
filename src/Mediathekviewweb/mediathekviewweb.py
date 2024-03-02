@@ -43,11 +43,11 @@ config.plugins.MVW.AUTOPLAY = ConfigYesNo(default=False)
 config.plugins.MVW.FUTURE = ConfigYesNo(default=False)
 config.plugins.MVW.INTSKIN = ConfigYesNo(default=False)
 
-PLUGINPATH = "/usr/lib/enigma2/python/Plugins/Extensions/Mediathekviewweb/"
+PLUGINPATH = "/usr/lib/enigma2/python/Plugins/Extensions/Mediathekviewweb/img/"
 FHD = getDesktop(0).size().height() > 720
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:122.0) Gecko/20100101 Firefox/122.0"
 TMPIC = "/tmp/cover/bild.jpg"
-SKINFILE = PLUGINPATH + "skin_FHD.xml" if FHD else PLUGINPATH + "skin_HD.xml"
+SKINFILE = PLUGINPATH[:-4] + "skin_FHD.xml" if FHD else PLUGINPATH[:-4] + "skin_HD.xml"
 FONT = "/usr/share/fonts/LiberationSans-Regular.ttf"
 if not path.exists(FONT):
 	FONT = "/usr/share/fonts/nmsbd.ttf"
@@ -70,7 +70,7 @@ def readskin(eskin=None):
 			s = s.replace("scrollbarSliderForegroundColor", "scrollbarForegroundColor")
 	except (OSError, Et.ParseError):
 		return ""
-	return s.strip().replace("{col1}", cf[1]).replace("{col2}", cf[2]).replace("{col3}", cf[3]).replace("{picpath}", PLUGINPATH + "img/")
+	return s.strip().replace("{col1}", cf[1]).replace("{col2}", cf[2]).replace("{col3}", cf[3]).replace("{picpath}", PLUGINPATH)
 
 
 def vttxmltosrt(data):
@@ -93,19 +93,22 @@ def vttxmltosrt(data):
 
 			for el in elm:
 				b = el.attrib.get("begin", "")
-				if "s" in b and "." in b:
-					b = convert_time(b)
 				e = el.attrib.get("end", "")
-				if "s" in e and "." in e:
-					e = convert_time(e)
 				span = el.findall("{http://www.w3.org/ns/ttml}span")
+				txt = None
 				if span:
 					for span in span:
-						txt = span.text
+						line = span.text
+						txt = txt + "\n" + line if txt else line
 				else:
 					txt = el.text
 				if txt and b and e:
-					txt = txt.replace("<br/>", "")
+					if "s" in b and "." in b and "s" in e and "." in e:
+						b = convert_time(b)
+						e = convert_time(e)
+					if not b.startswith("0") and not e.startswith("0"):
+						b = "0" + b[1:]
+					txt = txt.replace("<br/>", "\n")
 					count += 1
 					tt += str(count) + "\n"
 					tt += str(b.replace(".", ",") + " --> " + e.replace(".", ",")) + "\n"
@@ -195,9 +198,9 @@ class Mediathekviewweb(Screen):
 				if js.get("url_video_low"):
 					urls.append(("Niedrig", js.get("url_video_low") + "##" + sub))
 				img = js.get("url_website", "")
-				liste.append(("MVW_PLAY", ensure_str("[%s] %s - %s" % (js.get("channel", ""), js.get("topic", ""), js.get("title", ""))), urls, ensure_str("%s%s\n%s" % ("UT\n" if sub else "", timestamp, js.get("description", ""))), img, duration, ""))
+				liste.append(("MVW_PLAY", ensure_str("[%s] %s - %s" % (js.get("channel", ""), js.get("topic", ""), js.get("title", ""))), urls, ensure_str("%s%s%s\n%s" % ("Nur Austria\n" if "cms-austria" in str(urls) else "", "UT " if sub else "", timestamp, js.get("description", ""))), img, duration, ""))
 			if totalResults > (page * size):
-				liste.append(("MVW_API", "Nextpage", (ensure_str(query), ensure_str(channel), (page + 1), size), "", PLUGINPATH + "/img/" + "nextpage.png", "", ""))
+				liste.append(("MVW_API", "NextPage (%s / %s)" % ((page + 1), (totalResults + size - 1) // size), (ensure_str(query), ensure_str(channel), (page + 1), size), "", PLUGINPATH + "nextpage.png", "", ""))
 		if liste:
 			self["movielist"].setList(liste)
 			self["movielist"].setIndex(int(index))
@@ -207,7 +210,7 @@ class Mediathekviewweb(Screen):
 			self.session.open(MessageBox, "Kein Eintrag vorhanden", MessageBox.TYPE_INFO, timeout=5)
 
 	def HauptMenu(self, index="0"):
-		menu = [("MVW_SUCHE", "Überall Suchen", ("", "", 1, 100, False), "", PLUGINPATH + "/img/" + "suche.png", "", ""), ("MVW_API", "Überall Stöbern", ("", "", 1, 100, False), "", PLUGINPATH + "img/" + "home.png", "", ""), ("MVW_SENDER_SUCHE", "Sender Suche", ("", "", 1, 100, False), "", PLUGINPATH + "/img/" + "suche.png", "", ""), ("MVW_SENDER", "Sender Stöbern", ("", "", 1, 100, False), "", PLUGINPATH + "/img/" + "sender.png", "", "")]
+		menu = [("MVW_SUCHE", "Überall Suchen", ("", "", 1, 100, False), "", PLUGINPATH + "suche.png", "", ""), ("MVW_API", "Überall Stöbern", ("", "", 1, 100, False), "", PLUGINPATH + "home.png", "", ""), ("MVW_SENDER_SUCHE", "Sender Suche", ("", "", 1, 100, False), "", PLUGINPATH + "suche.png", "", ""), ("MVW_SENDER", "Sender Stöbern", ("", "", 1, 100, False), "", PLUGINPATH + "sender.png", "", "")]
 		self["movielist"].setList(menu)
 		self["movielist"].setIndex(int(index))
 		self.infos()
@@ -234,7 +237,7 @@ class Mediathekviewweb(Screen):
 			(action, "Funk.net", "", "", "https://www.funk.net/img/favicons/favicon-192x192.png", "", ""),
 			(action, "RBB", "", "", URL + "0ed44c2fbb444e41?ch=a7ba657f549573d2&w=360", "", ""),
 			(action, "PHOENIX", "", "", URL + "0740d8e76701b87c?ch=ac815bf512ad7d9b&w=360", "", ""),
-			(action, "RBTV", "", "", "https://upload.wikimedia.org/wikipedia/commons/8/86/Rocket_Beans_RBTV_Logo.png", "", ""),
+			(action, "RBTV", "", "", "https://www.butenunbinnen.de/static/img/favicons/apple-touch-icon-180.png", "", ""),
 			(action, "ORF", "", "", "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/ORF_logo.svg/320px-ORF_logo.svg.png", "", ""),
 			(action, "SRF", "", "", "https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Schweizer_Radio_und_Fernsehen_Logo.svg/320px-Schweizer_Radio_und_Fernsehen_Logo.svg.png", "", ""),
 			(action, "ARTE.FR", "", "", ARTE_URL, "", ""),
@@ -430,7 +433,7 @@ class Mediathekviewweb(Screen):
 	def Play(self, url):
 		url = url and url[1]
 		if url:
-			sref = eServiceReference(4097, 0, ensure_str(url))
+			sref = eServiceReference(4097, 0, ensure_str(url.split("##")[0]))
 			sref.setName(self["movielist"].getCurrent()[1])
 			self.session.open(Player, sref)
 
@@ -463,10 +466,10 @@ class Mediathekviewweb(Screen):
 	def infos(self):
 		if self["movielist"].getCurrent() is not None and isinstance(self["movielist"].getCurrent(), tuple):
 			self["handlung"].setText(str(self["movielist"].getCurrent()[3]))
-		if "MVW_PLAY" in self["movielist"].getCurrent()[0]:
-			callInThread(self.mvw_image, self["movielist"].getCurrent()[4])
-		else:
-			self.show_cover()
+			if "MVW_PLAY" in self["movielist"].getCurrent()[0]:
+				callInThread(self.mvw_image, self["movielist"].getCurrent()[4])
+			else:
+				self.show_cover()
 
 	def show_cover(self):
 		if self["movielist"].getCurrent() is not None:
@@ -603,8 +606,8 @@ class Choicebox(ChoiceBox):
 		self.close()
 
 	def keyGreen(self):
-		cursel = self["list"].l.getCurrentSelection()
-		if cursel:
-			self.goEntry(cursel[0])
+		c = self["list"].l.getCurrentSelection()
+		if c:
+			self.goEntry(c[0])
 		else:
 			self.cancel()
