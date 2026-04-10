@@ -1,0 +1,19 @@
+{
+  "branch": "main",
+  "depends_recipe": "",
+  "description_control": "Mediathekviewweb",
+  "description_recipe": "Mediathekviewweb",
+  "history_source_dir": "mediathekviewweb",
+  "internal_package_name": "enigma2-plugin-extensions-mediathekviewweb",
+  "module_dir_name": "Mediathekviewweb",
+  "output_subdir": "mediathekviewweb",
+  "package_name": "enigma2-plugin-extensions-mediathekviewweb",
+  "plugin_src_rel": "mediathekviewweb",
+  "python_package": "Mediathekviewweb",
+  "rdepends_recipe": "",
+  "replaces": "",
+  "repo_name": "Mediathekviewweb",
+  "rrecommends": "",
+  "rreplaces": "",
+  "selected_from_plugin_list": true
+}
