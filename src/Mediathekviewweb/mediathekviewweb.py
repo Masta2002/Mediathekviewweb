@@ -5,6 +5,8 @@ import xml.etree.ElementTree as Et
 from datetime import datetime, timedelta
 from os import mkdir, path, unlink
 import requests
+from twisted.internet.reactor import callInThread
+
 from skin import AttributeParser
 from Components.ActionMap import ActionMap
 from Components.config import ConfigDirectory, ConfigSelection, ConfigSubsection, ConfigYesNo, config, configfile
@@ -23,16 +25,12 @@ from Screens.InfoBar import MoviePlayer
 from Screens.MessageBox import MessageBox
 from Screens.Screen import Screen
 from Screens.VirtualKeyBoard import VirtualKeyBoard
-from six import ensure_str
 
-try:
-	from twisted.internet.reactor import callInThread
-except ImportError:
-	import threading
 
-	def callInThread(func, *args, **kwargs):
-		thread = threading.Thread(target=func, args=args, kwargs=kwargs)
-		thread.start()
+def ensure_str(s):
+	if isinstance(s, bytes):
+		return s.decode("utf-8")
+	return s
 
 
 config.plugins.MVW = ConfigSubsection()
@@ -70,7 +68,7 @@ def readskin(eskin=None):
 				s = ensure_str(Et.tostring(element))
 		if hasattr(AttributeParser, "scrollbarForegroundColor"):
 			s = s.replace("scrollbarSliderForegroundColor", "scrollbarForegroundColor")
-	except (OSError, IOError, Et.ParseError):
+	except (OSError, Et.ParseError):
 		return ""
 	return s.strip().replace("{col1}", cf[1]).replace("{col2}", cf[2]).replace("{col3}", cf[3]).replace("{picpath}", PLUGINPATH + "img/")
 
@@ -130,7 +128,20 @@ class Mediathekviewweb(Screen):
 	def __init__(self, session):
 		s = readskin()
 		Screen.__init__(self, session)
-		self["actions"] = ActionMap(["OkCancelActions", "ColorActions", "DirectionActions", "ChannelSelectBaseActions", "MenuActions"], {"menu": self.MVWSetup, "green": self.mvw_cdn, "red": self.close, "blue": self.HauptMenu, "up": self.up, "down": self.down, "left": self.left, "right": self.right, "nextBouquet": self.p_up, "prevBouquet": self.p_down, "ok": self.ok, "cancel": self.back}, -1)
+		self["actions"] = ActionMap(["OkCancelActions", "ColorActions", "DirectionActions", "ChannelSelectBaseActions", "MenuActions"], {
+			"menu": self.MVWSetup,
+			"green": self.mvw_cdn,
+			"red": self.close,
+			"blue": self.HauptMenu,
+			"up": self.up,
+			"down": self.down,
+			"left": self.left,
+			"right": self.right,
+			"nextBouquet": self.p_up,
+			"prevBouquet": self.p_down,
+			"ok": self.ok,
+			"cancel": self.back
+		}, -1)
 		self["movielist"] = List()
 		self["cover"] = Pixmap()
 		self.skin = s
@@ -203,7 +214,35 @@ class Mediathekviewweb(Screen):
 
 	def Sender(self, index="0", action="MVW_CHANNEL"):
 		URL = "https://api.ardmediathek.de/image-service/images/urn:ard:image:"
-		sender = [(action, "ARD", "", "", URL + "cddcfbc2887edfac?ch=bb94ade5984b3b54&w=360", "", ""), (action, "ZDF", "", "", "https://www.zdf.de/static/0.104.2262/img/appicons/zdf-152.png", "", ""), (action, "ZDF-tivi", "", "", "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/ZDFtivi_logo.svg/320px-ZDFtivi_logo.svg.png", "", ""), (action, "ARTE.DE", "", "", URL + "f9195b8bcbeaecc9?ch=fa42703f1b4c20bc&w=360", "", ""), (action, "SWR", "", "", URL + "aa24d7b7a46ac51c?ch=d6485202286d7033&w=360", "", ""), (action, "NDR", "", "", URL + "8d587d540cd01169?w=360", "", ""), (action, "3Sat", "", "", URL + "bdced2e15aab3c69?w=360&ch=b92f2ae35c4a1309", "", ""), (action, "KiKA", "", "", URL + "34a231a870f22c6d?w=360&ch=865612894cbd4d56", "", ""), (action, "BR", "", "", URL + "e73b862eee3232c4?ch=7560abc4cc794ac5&w=360", "", ""), (action, "SR", "", "", URL + "ff434ca6a62db52e?ch=542282531695b516&w=360", "", ""), (action, "Radio Bremen TV", "", "", URL + "7b4c72c6e85a6620?ch=468f72b78a0ed537&w=360", "", ""), (action, "DW", "", "", URL + "8d853ccf548a874f?ch=a285b4113c76fea4&w=360", "", ""), (action, "HR", "", "", URL + "10f8968f47d2528e?w=360&ch=393ec00d9f489f74", "", ""), (action, "MDR", "", "", URL + "68c2d007353ffcea?ch=dfd3a69469855178&w=360", "", ""), (action, "WDR", "", "", URL + "7a4016b5348d0a80?ch=a04121766f1f3d82&w=360", "", ""), (action, "Funk.net", "", "", "https://www.funk.net/img/favicons/favicon-192x192.png", "", ""), (action, "RBB", "", "", URL + "0ed44c2fbb444e41?ch=a7ba657f549573d2&w=360", "", ""), (action, "PHOENIX", "", "", URL + "0740d8e76701b87c?ch=ac815bf512ad7d9b&w=360", "", ""), (action, "RBTV", "", "", "https://upload.wikimedia.org/wikipedia/commons/8/86/Rocket_Beans_RBTV_Logo.png", "", ""), (action, "ORF", "", "", "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/ORF_logo.svg/320px-ORF_logo.svg.png", "", ""), (action, "SRF", "", "", "https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Schweizer_Radio_und_Fernsehen_Logo.svg/320px-Schweizer_Radio_und_Fernsehen_Logo.svg.png", "", ""), (action, "ARTE.FR", "", "", URL + "f9195b8bcbeaecc9?ch=fa42703f1b4c20bc&w=360", "", ""), (action, "ARTE.EN", "", "", URL + "f9195b8bcbeaecc9?ch=fa42703f1b4c20bc&w=360", "", ""), (action, "ARTE.ES", "", "", URL + "f9195b8bcbeaecc9?ch=fa42703f1b4c20bc&w=360", "", ""), (action, "ARTE.PL", "", "", URL + "f9195b8bcbeaecc9?ch=fa42703f1b4c20bc&w=360", "", ""), (action, "ARTE.IT", "", "", URL + "f9195b8bcbeaecc9?ch=fa42703f1b4c20bc&w=360", "", "")]
+		ARTE_URL = URL + "f9195b8bcbeaecc?ch=fa42703f1b4c20bc&w=360"
+		sender = [
+			(action, "ARD", "", "", URL + "cddcfbc2887edfac?ch=bb94ade5984b3b54&w=360", "", ""),
+			(action, "ZDF", "", "", "https://www.zdf.de/static/0.104.2262/img/appicons/zdf-152.png", "", ""),
+			(action, "ZDF-tivi", "", "", "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/ZDFtivi_logo.svg/320px-ZDFtivi_logo.svg.png", "", ""),
+			(action, "ARTE.DE", "", "", ARTE_URL, "", ""),
+			(action, "SWR", "", "", URL + "aa24d7b7a46ac51c?ch=d6485202286d7033&w=360", "", ""),
+			(action, "NDR", "", "", URL + "8d587d540cd01169?w=360", "", ""),
+			(action, "3Sat", "", "", URL + "bdced2e15aab3c69?w=360&ch=b92f2ae35c4a1309", "", ""),
+			(action, "KiKA", "", "", URL + "34a231a870f22c6d?w=360&ch=865612894cbd4d56", "", ""),
+			(action, "BR", "", "", URL + "e73b862eee3232c4?ch=7560abc4cc794ac5&w=360", "", ""),
+			(action, "SR", "", "", URL + "ff434ca6a62db52e?ch=542282531695b516&w=360", "", ""),
+			(action, "Radio Bremen TV", "", "", URL + "7b4c72c6e85a6620?ch=468f72b78a0ed537&w=360", "", ""),
+			(action, "DW", "", "", URL + "8d853ccf548a874f?ch=a285b4113c76fea4&w=360", "", ""),
+			(action, "HR", "", "", URL + "10f8968f47d2528e?w=360&ch=393ec00d9f489f74", "", ""),
+			(action, "MDR", "", "", URL + "68c2d007353ffcea?ch=dfd3a69469855178&w=360", "", ""),
+			(action, "WDR", "", "", URL + "7a4016b5348d0a80?ch=a04121766f1f3d82&w=360", "", ""),
+			(action, "Funk.net", "", "", "https://www.funk.net/img/favicons/favicon-192x192.png", "", ""),
+			(action, "RBB", "", "", URL + "0ed44c2fbb444e41?ch=a7ba657f549573d2&w=360", "", ""),
+			(action, "PHOENIX", "", "", URL + "0740d8e76701b87c?ch=ac815bf512ad7d9b&w=360", "", ""),
+			(action, "RBTV", "", "", "https://upload.wikimedia.org/wikipedia/commons/8/86/Rocket_Beans_RBTV_Logo.png", "", ""),
+			(action, "ORF", "", "", "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/ORF_logo.svg/320px-ORF_logo.svg.png", "", ""),
+			(action, "SRF", "", "", "https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Schweizer_Radio_und_Fernsehen_Logo.svg/320px-Schweizer_Radio_und_Fernsehen_Logo.svg.png", "", ""),
+			(action, "ARTE.FR", "", "", ARTE_URL, "", ""),
+			(action, "ARTE.EN", "", "", ARTE_URL, "", ""),
+			(action, "ARTE.ES", "", "", ARTE_URL, "", ""),
+			(action, "ARTE.PL", "", "", ARTE_URL, "", ""),
+			(action, "ARTE.IT", "", "", ARTE_URL, "", "")
+		]
 		self["movielist"].setList(sender)
 		self["movielist"].setIndex(int(index))
 		self.infos()
@@ -446,7 +485,7 @@ class Mediathekviewweb(Screen):
 				f.write(data)
 			if index == int(self["movielist"].getIndex()):
 				self.get_cover(TMPIC)
-		except (OSError, IOError):
+		except OSError:
 			pass
 
 	def get_cover(self, img):
@@ -469,10 +508,10 @@ class Player(MoviePlayer):
 		self.skinName = "MoviePlayer"
 
 	def up(self):
-		pass
+		pass  # override parent method
 
 	def down(self):
-		pass
+		pass  # override parent method
 
 	def leavePlayer(self):
 		if config.plugins.MVW.SaveResumePoint.value and hasattr(InfoBarGenerics, "setResumePoint"):
