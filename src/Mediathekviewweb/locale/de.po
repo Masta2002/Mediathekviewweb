@@ -1,0 +1,193 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Mediathekviewweb\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-25 18:28+0100\n"
+"PO-Revision-Date: 2026-12-25 18:28+0100\n"
+"Last-Translator: Masta2002\n"
+"Language-Team: \n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "A download is running. Stop it and close the plugin?"
+msgstr "Ein Download läuft noch. Abbrechen und das Plugin beenden?"
+
+msgid "Also list programs that will be available later."
+msgstr "Auch Sendungen anzeigen, die erst später verfügbar sind."
+
+msgid "Always use the look of the plugin"
+msgstr "Immer das Aussehen des Plugins verwenden"
+
+msgid "Back"
+msgstr "Zurück"
+
+msgid "Browse a channel"
+msgstr "Sender stöbern"
+
+msgid "Browse all channels"
+msgstr "Überall stöbern"
+
+msgid "Close"
+msgstr "Beenden"
+
+msgid "Colors and layout"
+msgstr "Farben und Aufteilung"
+
+msgid "Continue a program where you stopped it."
+msgstr "Eine Sendung an der Stelle fortsetzen, an der sie beendet wurde."
+
+msgid "Description: page down"
+msgstr "Beschreibung: Seite nach unten"
+
+msgid "Description: page up"
+msgstr "Beschreibung: Seite nach oben"
+
+msgid "Do not use the screen of the skin, if it has one for this plugin."
+msgstr "Die Ansicht des Skins nicht verwenden, falls er eine für dieses Plugin hat."
+
+msgid "Download"
+msgstr "Download"
+
+msgid "Download folder"
+msgstr "Download-Verzeichnis"
+
+msgid "Download the cover"
+msgstr "Cover herunterladen"
+
+msgid "Download the subtitles"
+msgstr "Untertitel herunterladen"
+
+msgid "Downloads need ffmpeg. Install it now?"
+msgstr "Für Downloads wird ffmpeg benötigt. Jetzt installieren?"
+
+msgid "High"
+msgstr "Hoch"
+
+msgid "Installation of ffmpeg"
+msgstr "Installation von ffmpeg"
+
+msgid "Loading ..."
+msgstr "Lade ..."
+
+msgid "Look of the plugin. 'MiniTV' shows the current channel beside the list."
+msgstr "Aussehen des Plugins. 'MiniTV' zeigt den laufenden Sender neben der Liste."
+
+msgid "Low"
+msgstr "Niedrig"
+
+msgid "MediathekViewWeb Settings"
+msgstr "MediathekViewWeb Einstellungen"
+
+msgid "MediathekViewWeb does not answer."
+msgstr "MediathekViewWeb antwortet nicht."
+
+msgid "Medium"
+msgstr "Mittel"
+
+msgid "Move down a line"
+msgstr "Eine Zeile nach unten"
+
+msgid "Move down a screen"
+msgstr "Eine Seite nach unten"
+
+msgid "Move up a line"
+msgstr "Eine Zeile nach oben"
+
+msgid "Move up a screen"
+msgstr "Eine Seite nach oben"
+
+msgid "Next page"
+msgstr "Nächste Seite"
+
+msgid "No entries found."
+msgstr "Kein Eintrag vorhanden."
+
+msgid "Open or play the selected entry"
+msgstr "Den gewählten Eintrag öffnen oder abspielen"
+
+msgid "Play the best quality"
+msgstr "Beste Qualität abspielen"
+
+msgid "Press OK to select the folder."
+msgstr "OK drücken, um das Verzeichnis auszuwählen."
+
+msgid "Programs of the public broadcasters"
+msgstr "Sendungen der öffentlich-rechtlichen Sender"
+
+msgid "Quality of the download"
+msgstr "Qualität des Downloads"
+
+msgid "Quality of the playback"
+msgstr "Qualität der Wiedergabe"
+
+msgid "Remember the position"
+msgstr "Wiedergabeposition merken"
+
+msgid "Save the description"
+msgstr "Beschreibung speichern"
+
+msgid "Save the description as a text file beside the video."
+msgstr "Die Beschreibung als Textdatei neben dem Video speichern."
+
+msgid "Save the picture beside the video."
+msgstr "Das Bild neben dem Video speichern."
+
+msgid "Save the subtitles as an srt file beside the video."
+msgstr "Die Untertitel als srt-Datei neben dem Video speichern."
+
+#, python-format
+msgid "Search in %s"
+msgstr "Suche in %s"
+
+msgid "Search in a channel"
+msgstr "Sender durchsuchen"
+
+msgid "Search in all channels"
+msgstr "Überall suchen"
+
+msgid "Select the download folder"
+msgstr "Download-Verzeichnis auswählen"
+
+msgid "Settings"
+msgstr "Einstellungen"
+
+msgid "Show future programs"
+msgstr "Zukünftige Sendungen anzeigen"
+
+msgid "Start or stop a download"
+msgstr "Download starten oder abbrechen"
+
+msgid "Start page"
+msgstr "Startseite"
+
+msgid "Start the playback without asking for the quality."
+msgstr "Die Wiedergabe ohne Frage nach der Qualität starten."
+
+msgid "Stop the download?"
+msgstr "Den Download abbrechen?"
+
+msgid "The download failed."
+msgstr "Der Download ist fehlgeschlagen."
+
+#, python-format
+msgid ""
+"The download folder does not exist:\n"
+"%s"
+msgstr ""
+"Das Download-Verzeichnis existiert nicht:\n"
+"%s"
+
+msgid "The download is finished."
+msgstr "Der Download ist fertig."
+
+msgid "There is no stream for this program."
+msgstr "Für diese Sendung gibt es keinen Stream."
+
+msgid "only in Austria"
+msgstr "nur in Österreich"
+
+msgid "subtitles"
+msgstr "Untertitel"
