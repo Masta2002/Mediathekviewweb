@@ -1,0 +1,96 @@
+<skin>
+	<screen name="glass" position="center,center" size="2400,1280" flags="wfNoBorder" backgroundColor="{col1}">
+		<widget name="PluginName" position="32,32" size="1400,80" font="SRegular;52" foregroundColor="#FFFFFF" valign="top" transparent="1"/>
+		<widget source="global.CurrentTime" render="Label" position="1504,32" size="880,80" font="SRegular;52" foregroundColor="#FFFFFF" halign="right" valign="top" transparent="1">
+			<convert type="ClockToText">Format %a.%e %b. %Y %H:%M</convert>
+		</widget>
+		<eLabel position="0,120" size="2400,1040" backgroundColor="{col2}" zPosition="-1"/>
+		<widget source="movielist" render="Listbox" position="24,144" size="1600,1000" foregroundColor="#FFFFFF" foregroundColorSelected="#FFFFFF" backgroundColorSelected="{col1}" scrollbarMode="showOnDemand" scrollbarWidth="8" scrollbarSliderForegroundColor="{col3}" selectionPixmap="{picpath}sel_1600.png" transparent="1">
+			<convert type="TemplatedMultiContent">{"template": [ MultiContentEntryText(pos=(8,0), size=(1388,60), font=0, text=1, flags=RT_HALIGN_LEFT|RT_VALIGN_CENTER), MultiContentEntryText(pos=(1400,0), size=(180,60), font=0, text=5, flags=RT_HALIGN_CENTER|RT_VALIGN_CENTER)], "fonts": [gFont("SRegular",44)], "itemHeight": 66 }</convert>
+		</widget>
+		<widget name="cover" position="1652,144" size="720,404" alphatest="blend" transparent="1"/>
+		<widget name="handlung" position="1652,640" size="720,504" font="SRegular;44" halign="left" foregroundColor="#FFFFFF" scrollbarWidth="8" scrollbarSliderForegroundColor="{col3}" transparent="1"/>
+		<widget name="progress" position="1652,608" size="720,20" foregroundColor="{col3}" borderColor="{col3}" borderWidth="1" transparent="1"/>
+		<widget name="DownloadLabel" position="1652,552" size="720,52" font="SRegular;32" foregroundColor="#FFFFFF" halign="center" transparent="1"/>
+		<ePixmap pixmap="{picpath}key_menu_wqhd.png" position="1996,1196" size="112,48" alphatest="blend"/>
+		<ePixmap pixmap="{picpath}key_ok_wqhd.png" position="2128,1196" size="112,48" alphatest="blend"/>
+		<ePixmap pixmap="{picpath}key_exit_wqhd.png" position="2260,1196" size="112,48" alphatest="blend"/>
+		<ePixmap pixmap="{picpath}key_red_wqhd.png" position="32,1196" size="52,52" alphatest="blend"/>
+		<widget source="key_red" render="Label" position="96,1196" size="368,52" font="SRegular;40" foregroundColor="#FFFFFF" valign="center" transparent="1"/>
+		<ePixmap pixmap="{picpath}key_green_wqhd.png" position="476,1196" size="52,52" alphatest="blend"/>
+		<widget source="key_green" render="Label" position="540,1196" size="368,52" font="SRegular;40" foregroundColor="#FFFFFF" valign="center" transparent="1"/>
+		<ePixmap pixmap="{picpath}key_yellow_wqhd.png" position="920,1196" size="52,52" alphatest="blend"/>
+		<widget source="key_yellow" render="Label" position="984,1196" size="368,52" font="SRegular;40" foregroundColor="#FFFFFF" valign="center" transparent="1"/>
+		<ePixmap pixmap="{picpath}key_blue_wqhd.png" position="1364,1196" size="52,52" alphatest="blend"/>
+		<widget source="key_blue" render="Label" position="1428,1196" size="267,52" font="SRegular;40" foregroundColor="#FFFFFF" valign="center" transparent="1"/>
+		<widget source="key_info" render="Label" position="1707,1196" size="277,52" font="SRegular;40" foregroundColor="#FFFFFF" valign="center" transparent="1"/>
+		<eLabel position="0,120" size="2400,3" backgroundColor="#37ffffff"/>
+		<eLabel position="0,1160" size="2400,3" backgroundColor="#37ffffff"/>
+		<eLabel position="1640,144" size="3,1000" backgroundColor="#37FFFFFF"/>
+	</screen>
+	<screen name="transparent" position="center,center" size="2560,1440" flags="wfNoBorder" backgroundColor="{col1}">
+		<widget name="PluginName" position="40,32" size="1400,80" font="SRegular;52" foregroundColor="#FFFFFF" valign="top" transparent="1"/>
+		<widget source="global.CurrentTime" render="Label" position="1920,32" size="600,80" font="SRegular;52" foregroundColor="#FFFFFF" halign="right" valign="top" transparent="1">
+			<convert type="ClockToText">Format %a.%e %b. %Y %H:%M</convert>
+		</widget>
+		<eLabel position="40,120" size="2480,1220" zPosition="-1" backgroundColor="{col2}"/>
+		<widget source="movielist" render="Listbox" position="40,128" size="1600,1200" foregroundColor="#FFFFFF" foregroundColorSelected="#FFFFFF" backgroundColorSelected="{col1}" scrollbarMode="showOnDemand" scrollbarWidth="12" scrollbarSliderForegroundColor="{col3}" selectionPixmap="{picpath}sel_1600.png" transparent="1">
+			<convert type="TemplatedMultiContent">{"template": [ MultiContentEntryText(pos=(12,0), size=(1388,60), font=0, text=1, flags=RT_HALIGN_LEFT|RT_VALIGN_CENTER), MultiContentEntryText(pos=(1400,0), size=(180,60), font=0, text=5, flags=RT_HALIGN_CENTER|RT_VALIGN_CENTER )], "fonts": [gFont("SRegular",44)], "itemHeight": 66 }</convert>
+		</widget>
+		<widget name="cover" position="1660,128" size="848,480" alphatest="blend"/>
+		<widget name="handlung" position="1660,700" size="848,628" font="SRegular;44" halign="left" foregroundColor="#FFFFFF" scrollbarWidth="12" scrollbarSliderForegroundColor="{col3}" transparent="1"/>
+		<widget name="progress" position="1660,624" size="848,32" foregroundColor="{col3}" borderColor="{col3}" borderWidth="1" transparent="1"/>
+		<widget name="DownloadLabel" position="1660,660" size="848,40" font="SRegular;32" foregroundColor="#FFFFFF" halign="center" transparent="1"/>
+		<eLabel position="1648,128" size="3,1200" backgroundColor="#FFFFFF"/>
+		<eLabel position="40,120" size="2480,3" backgroundColor="#FFFFFF"/>
+		<eLabel position="40,1340" size="2480,3" backgroundColor="#FFFFFF"/>
+		<eLabel position="1660,616" size="848,3" backgroundColor="#FFFFFF"/>
+		<ePixmap pixmap="{picpath}key_menu_wqhd.png" position="2128,1364" size="112,48" alphatest="blend"/>
+		<ePixmap pixmap="{picpath}key_ok_wqhd.png" position="2264,1364" size="112,48" alphatest="blend"/>
+		<ePixmap pixmap="{picpath}key_exit_wqhd.png" position="2408,1364" size="112,48" alphatest="blend"/>
+		<ePixmap pixmap="{picpath}key_red_wqhd.png" position="40,1364" size="52,52" alphatest="blend"/>
+		<ePixmap pixmap="{picpath}key_green_wqhd.png" position="488,1364" size="52,52" alphatest="blend"/>
+		<ePixmap pixmap="{picpath}key_yellow_wqhd.png" position="940,1364" size="52,52" alphatest="blend"/>
+		<ePixmap pixmap="{picpath}key_blue_wqhd.png" position="1388,1364" size="52,52" alphatest="blend"/>
+		<widget source="key_red" render="Label" position="100,1364" size="380,52" font="SRegular;40" foregroundColor="#FFFFFF" valign="center" transparent="1"/>
+		<widget source="key_green" render="Label" position="548,1364" size="380,52" font="SRegular;40" foregroundColor="#FFFFFF" valign="center" transparent="1"/>
+		<widget source="key_yellow" render="Label" position="1000,1364" size="380,52" font="SRegular;40" foregroundColor="#FFFFFF" valign="center" transparent="1"/>
+		<widget source="key_blue" render="Label" position="1448,1364" size="380,52" font="SRegular;40" foregroundColor="#FFFFFF" valign="center" transparent="1"/>
+		<widget source="key_info" render="Label" position="1840,1364" size="276,52" font="SRegular;40" foregroundColor="#FFFFFF" valign="center" transparent="1"/>
+	</screen>
+	<screen name="MiniTV" position="center,center" size="2560,1440" flags="wfNoBorder" backgroundColor="{col1}">
+		<widget name="PluginName" position="40,32" size="1400,80" font="SRegular;52" foregroundColor="#FFFFFF" valign="top" transparent="1"/>
+		<widget source="global.CurrentTime" render="Label" position="1920,32" size="600,80" font="SRegular;52" foregroundColor="#FFFFFF" halign="right" valign="top" transparent="1">
+			<convert type="ClockToText">Format %a.%e %b. %Y %H:%M</convert>
+		</widget>
+		<eLabel position="40,120" size="2480,1220" zPosition="-1" backgroundColor="{col2}"/>
+		<widget source="movielist" render="Listbox" position="40,128" size="1600,867" foregroundColor="#FFFFFF" foregroundColorSelected="#FFFFFF" backgroundColorSelected="{col1}" scrollbarMode="showOnDemand" scrollbarWidth="12" scrollbarSliderForegroundColor="{col3}" selectionPixmap="{picpath}sel_1600.png" transparent="1">
+			<convert type="TemplatedMultiContent">{"template": [ MultiContentEntryText(pos=(12,0), size=(1388,60), font=0, text=1, flags=RT_HALIGN_LEFT|RT_VALIGN_CENTER), MultiContentEntryText(pos=(1400,0), size=(180,60), font=0, text=5, flags=RT_HALIGN_CENTER|RT_VALIGN_CENTER)], "fonts": [gFont("SRegular",44)], "itemHeight": 66 }</convert>
+		</widget>
+		<widget name="cover" position="1660,128" size="848,480" alphatest="blend"/>
+		<widget name="handlung" position="52,1016" size="1588,316" font="SRegular;44" halign="left" foregroundColor="#FFFFFF" scrollbarWidth="12" scrollbarSliderForegroundColor="{col3}" transparent="1"/>
+		<widget name="progress" position="1660,624" size="848,32" foregroundColor="{col3}" borderColor="{col3}" borderWidth="1" transparent="1"/>
+		<widget name="DownloadLabel" position="1660,660" size="848,40" font="SRegular;32" foregroundColor="#FFFFFF" halign="center" transparent="1"/>
+		<widget source="session.VideoPicture" render="Pig" position="1660,848" size="848,480" backgroundColor="#ff000000"/>
+		<widget position="1660,760" size="848,52" source="session.CurrentService" render="Label" font="SRegular;40" transparent="1" valign="center" halign="center" backgroundColor="{col2}" foregroundColor="#FFFFFF">
+			<convert type="ServiceName">Name</convert>
+		</widget>
+		<eLabel position="1648,128" size="3,1200" backgroundColor="#FFFFFF"/>
+		<eLabel position="40,120" size="2480,3" backgroundColor="#FFFFFF"/>
+		<eLabel position="40,1340" size="2480,3" backgroundColor="#FFFFFF"/>
+		<eLabel position="1660,720" size="848,3" backgroundColor="#FFFFFF"/>
+		<eLabel position="40,1004" size="1600,3" backgroundColor="#FFFFFF"/>
+		<ePixmap pixmap="{picpath}key_menu_wqhd.png" position="2128,1364" size="112,48" alphatest="blend"/>
+		<ePixmap pixmap="{picpath}key_ok_wqhd.png" position="2264,1364" size="112,48" alphatest="blend"/>
+		<ePixmap pixmap="{picpath}key_exit_wqhd.png" position="2408,1364" size="112,48" alphatest="blend"/>
+		<ePixmap pixmap="{picpath}key_red_wqhd.png" position="40,1364" size="52,52" alphatest="blend"/>
+		<ePixmap pixmap="{picpath}key_green_wqhd.png" position="488,1364" size="52,52" alphatest="blend"/>
+		<ePixmap pixmap="{picpath}key_yellow_wqhd.png" position="940,1364" size="52,52" alphatest="blend"/>
+		<ePixmap pixmap="{picpath}key_blue_wqhd.png" position="1388,1364" size="52,52" alphatest="blend"/>
+		<widget source="key_red" render="Label" position="100,1364" size="380,52" font="SRegular;40" foregroundColor="#FFFFFF" valign="center" transparent="1"/>
+		<widget source="key_green" render="Label" position="548,1364" size="380,52" font="SRegular;40" foregroundColor="#FFFFFF" valign="center" transparent="1"/>
+		<widget source="key_yellow" render="Label" position="1000,1364" size="380,52" font="SRegular;40" foregroundColor="#FFFFFF" valign="center" transparent="1"/>
+		<widget source="key_blue" render="Label" position="1448,1364" size="380,52" font="SRegular;40" foregroundColor="#FFFFFF" valign="center" transparent="1"/>
+		<widget source="key_info" render="Label" position="1840,1364" size="276,52" font="SRegular;40" foregroundColor="#FFFFFF" valign="center" transparent="1"/>
+	</screen>
+</skin>

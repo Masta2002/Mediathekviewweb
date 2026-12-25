@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Mediathekviewweb\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 18:28+0100\n"
-"PO-Revision-Date: 2026-12-25 18:28+0100\n"
+"POT-Creation-Date: 2026-12-25 19:04+0100\n"
+"PO-Revision-Date: 2026-12-25 19:04+0100\n"
 "Last-Translator: Masta2002\n"
 "Language-Team: \n"
 "Language: de\n"
@@ -12,8 +12,24 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#, python-format
+msgid "%d hidden"
+msgstr "%d ausgeblendet"
+
 msgid "A download is running. Stop it and close the plugin?"
 msgstr "Ein Download läuft noch. Abbrechen und das Plugin beenden?"
+
+msgid "A download is running. The new look is used the next time you open the plugin."
+msgstr "Es läuft ein Download. Das neue Aussehen gilt beim nächsten Öffnen des Plugins."
+
+msgid "Add favorite"
+msgstr "Favorit setzen"
+
+msgid "Add or remove a favorite"
+msgstr "Favorit setzen oder löschen"
+
+msgid "All channels"
+msgstr "Alle Sender"
 
 msgid "Also list programs that will be available later."
 msgstr "Auch Sendungen anzeigen, die erst später verfügbar sind."
@@ -21,8 +37,38 @@ msgstr "Auch Sendungen anzeigen, die erst später verfügbar sind."
 msgid "Always use the look of the plugin"
 msgstr "Immer das Aussehen des Plugins verwenden"
 
+msgid "Audio description"
+msgstr "Audiodeskription"
+
 msgid "Back"
 msgstr "Zurück"
+
+msgid "Black Glass"
+msgstr "Schwarz, Glas"
+
+msgid "BlackGrey MiniTV"
+msgstr "Schwarzgrau, MiniTV"
+
+msgid "BlackGrey Transparent"
+msgstr "Schwarzgrau, transparent"
+
+msgid "BlackYellow MiniTV"
+msgstr "Schwarzgelb, MiniTV"
+
+msgid "BlackYellow Transparent"
+msgstr "Schwarzgelb, transparent"
+
+msgid "BrightBlue MiniTV"
+msgstr "Hellblau, MiniTV"
+
+msgid "BrightBlue Transparent"
+msgstr "Hellblau, transparent"
+
+msgid "BrownBlue MiniTV"
+msgstr "Braunblau, MiniTV"
+
+msgid "BrownBlue Transparent"
+msgstr "Braunblau, transparent"
 
 msgid "Browse a channel"
 msgstr "Sender stöbern"
@@ -30,14 +76,33 @@ msgstr "Sender stöbern"
 msgid "Browse all channels"
 msgstr "Überall stöbern"
 
+msgid "Chamoisee Glass"
+msgstr "Gämsbraun, Glas"
+
+msgid "Clear this list"
+msgstr "Diese Liste leeren"
+
+msgid "Clear this list?"
+msgstr "Diese Liste leeren?"
+
 msgid "Close"
 msgstr "Beenden"
 
 msgid "Colors and layout"
 msgstr "Farben und Aufteilung"
 
-msgid "Continue a program where you stopped it."
-msgstr "Eine Sendung an der Stelle fortsetzen, an der sie beendet wurde."
+#, python-format
+msgid "Continue at %s?"
+msgstr "Bei %s fortsetzen?"
+
+msgid "Continue where you stopped"
+msgstr "An der letzten Stelle fortsetzen"
+
+msgid "DarkBlue MiniTV"
+msgstr "Dunkelblau, MiniTV"
+
+msgid "DarkBlue Transparent"
+msgstr "Dunkelblau, transparent"
 
 msgid "Description: page down"
 msgstr "Beschreibung: Seite nach unten"
@@ -47,6 +112,9 @@ msgstr "Beschreibung: Seite nach oben"
 
 msgid "Do not use the screen of the skin, if it has one for this plugin."
 msgstr "Die Ansicht des Skins nicht verwenden, falls er eine für dieses Plugin hat."
+
+msgid "Documentaries"
+msgstr "Dokumentationen"
 
 msgid "Download"
 msgstr "Download"
@@ -63,11 +131,38 @@ msgstr "Untertitel herunterladen"
 msgid "Downloads need ffmpeg. Install it now?"
 msgstr "Für Downloads wird ffmpeg benötigt. Jetzt installieren?"
 
+msgid "English"
+msgstr "Englisch"
+
+msgid "Favorites"
+msgstr "Favoriten"
+
+msgid "Filter"
+msgstr "Filter"
+
+msgid "French"
+msgstr "Französisch"
+
+msgid "German"
+msgstr "Deutsch"
+
 msgid "High"
 msgstr "Hoch"
 
 msgid "Installation of ffmpeg"
 msgstr "Installation von ffmpeg"
+
+msgid "Italian"
+msgstr "Italienisch"
+
+msgid "Language"
+msgstr "Sprache"
+
+msgid "Last played"
+msgstr "Zuletzt abgespielt"
+
+msgid "Last searches"
+msgstr "Letzte Suchen"
 
 msgid "Loading ..."
 msgstr "Lade ..."
@@ -77,6 +172,12 @@ msgstr "Aussehen des Plugins. 'MiniTV' zeigt den laufenden Sender neben der List
 
 msgid "Low"
 msgstr "Niedrig"
+
+msgid "MagentaBlue Glass"
+msgstr "Magentablau, Glas"
+
+msgid "Many programs are listed twice, with and without audio description."
+msgstr "Viele Sendungen gibt es doppelt, mit und ohne Audiodeskription."
 
 msgid "MediathekViewWeb Settings"
 msgstr "MediathekViewWeb Einstellungen"
@@ -99,6 +200,9 @@ msgstr "Eine Zeile nach oben"
 msgid "Move up a screen"
 msgstr "Eine Seite nach oben"
 
+msgid "Movies"
+msgstr "Spielfilme"
+
 msgid "Next page"
 msgstr "Nächste Seite"
 
@@ -108,8 +212,17 @@ msgstr "Kein Eintrag vorhanden."
 msgid "Open or play the selected entry"
 msgstr "Den gewählten Eintrag öffnen oder abspielen"
 
+msgid "PaleGreen Glass"
+msgstr "Blassgrün, Glas"
+
 msgid "Play the best quality"
 msgstr "Beste Qualität abspielen"
+
+msgid "Please install the plugin TMDb."
+msgstr "Bitte das Plugin TMDb installieren."
+
+msgid "Polish"
+msgstr "Polnisch"
 
 msgid "Press OK to select the folder."
 msgstr "OK drücken, um das Verzeichnis auszuwählen."
@@ -123,8 +236,11 @@ msgstr "Qualität des Downloads"
 msgid "Quality of the playback"
 msgstr "Qualität der Wiedergabe"
 
-msgid "Remember the position"
-msgstr "Wiedergabeposition merken"
+msgid "Remove favorite"
+msgstr "Favorit löschen"
+
+msgid "SapphireBlue Glass"
+msgstr "Saphirblau, Glas"
 
 msgid "Save the description"
 msgstr "Beschreibung speichern"
@@ -148,14 +264,23 @@ msgstr "Sender durchsuchen"
 msgid "Search in all channels"
 msgstr "Überall suchen"
 
+msgid "Search the title in TMDb"
+msgstr "Den Titel in TMDb suchen"
+
 msgid "Select the download folder"
 msgstr "Download-Verzeichnis auswählen"
+
+msgid "Series"
+msgstr "Serien"
 
 msgid "Settings"
 msgstr "Einstellungen"
 
 msgid "Show future programs"
 msgstr "Zukünftige Sendungen anzeigen"
+
+msgid "Spanish"
+msgstr "Spanisch"
 
 msgid "Start or stop a download"
 msgstr "Download starten oder abbrechen"
@@ -183,11 +308,44 @@ msgstr ""
 msgid "The download is finished."
 msgstr "Der Download ist fertig."
 
+msgid "The language is recognized by the channel, the title and the description. It can be wrong."
+msgstr "Die Sprache wird am Sender, am Titel und an der Beschreibung erkannt. Das kann auch danebenliegen."
+
+msgid "The position of a program is remembered. 'ask' shows a question at the start of the playback."
+msgstr "Die Stelle in einer Sendung wird gemerkt. 'nachfragen' stellt beim Start der Wiedergabe eine Frage."
+
+msgid "The yellow key adds or removes a program."
+msgstr "Die gelbe Taste fügt eine Sendung hinzu oder entfernt sie."
+
 msgid "There is no stream for this program."
 msgstr "Für diese Sendung gibt es keinen Stream."
+
+msgid "This list is empty."
+msgstr "Diese Liste ist leer."
+
+msgid "all"
+msgstr "alle"
+
+msgid "ask"
+msgstr "nachfragen"
+
+msgid "no"
+msgstr "nein"
+
+msgid "not German"
+msgstr "nicht Deutsch"
 
 msgid "only in Austria"
 msgstr "nur in Österreich"
 
+msgid "only with audio description"
+msgstr "nur mit Audiodeskription"
+
 msgid "subtitles"
 msgstr "Untertitel"
+
+msgid "without audio description"
+msgstr "ohne Audiodeskription"
+
+msgid "yes"
+msgstr "ja"

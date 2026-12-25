@@ -17,7 +17,8 @@ addFont(FONT if exists(FONT) else "/usr/share/fonts/nmsbd.ttf", "SRegular", 100,
 def readSkin():
 	"""The screen with the colors that are chosen in the settings."""
 	name, background, panel, line = cfg.SkinColor.value.split(",")
-	size = "FHD" if getDesktop(0).size().height() > 720 else "HD"
+	height = getDesktop(0).size().height()  # Asked every time, the resolution can change while enigma2 runs.
+	size = "WQHD" if height > 1080 else "FHD" if height > 720 else "HD"
 	try:
 		screen = parse(join(PLUGINPATH, f"skin_{size}.xml")).getroot().find(f"screen[@name='{name}']")
 	except (OSError, ParseError) as error:

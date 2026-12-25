@@ -2,11 +2,16 @@ ARD_IMAGES = "https://api.ardmediathek.de/image-service/images/urn:ard:image:"
 WIKIMEDIA = "https://upload.wikimedia.org/wikipedia/commons/thumb/"  # Only some widths are allowed there, 330 is one of them.
 ARTE = f"{ARD_IMAGES}f9195b8bcbeaecc9?ch=fa42703f1b4c20bc&w=360"
 
-CHANNELS = [  # Name in the search of MediathekViewWeb, logo
+CHANNELS = [  # Name in the search of MediathekViewWeb, logo or ""
 	("ARD", f"{ARD_IMAGES}cddcfbc2887edfac?ch=bb94ade5984b3b54&w=360"),
 	("ZDF", f"{WIKIMEDIA}c/c1/ZDF_logo.svg/330px-ZDF_logo.svg.png"),
+	("ZDFneo", f"{WIKIMEDIA}8/80/Neo_von_ARD_und_ZDF_Logo_11.2026.svg/330px-Neo_von_ARD_und_ZDF_Logo_11.2026.svg.png"),
+	("ZDFinfo", f"{WIKIMEDIA}4/4f/Info_von_ARD_und_ZDF_Logo_11.2026.svg/330px-Info_von_ARD_und_ZDF_Logo_11.2026.svg.png"),
 	("ZDF-tivi", f"{WIKIMEDIA}1/1c/ZDFtivi_logo.svg/330px-ZDFtivi_logo.svg.png"),
 	("ARTE.DE", ARTE),
+	("ONE", ""),
+	("ARD-alpha", f"{WIKIMEDIA}4/4b/ARD_alpha.svg/330px-ARD_alpha.svg.png"),
+	("tagesschau24", ""),
 	("SWR", f"{ARD_IMAGES}aa24d7b7a46ac51c?ch=d6485202286d7033&w=360"),
 	("NDR", f"{ARD_IMAGES}8d587d540cd01169?w=360"),
 	("3Sat", f"{ARD_IMAGES}bdced2e15aab3c69?w=360&ch=b92f2ae35c4a1309"),

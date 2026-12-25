@@ -7,13 +7,15 @@ from twisted.internet.threads import deferToThread
 
 from . import api
 
+EXTENSIONS = ("mp4", "srt", "jpg", "txt")
+
 
 def freeName(folder, name):
-	"""Path without the extension, no file with this name exists yet."""
+	"""Path without the extension, none of our files exists there yet."""
 	name = sub(r'[\\/":*?<>|\x00-\x1f]', "", name).encode("utf-8")[:200].decode("utf-8", "ignore").strip()  # A file name has at most 255 bytes.
 	path = join(folder, name)
 	number = 0
-	while exists(f"{path}.mp4"):
+	while any(exists(f"{path}.{x}") for x in EXTENSIONS):
 		number += 1
 		path = join(folder, f"{name}_({number})")
 	return path
@@ -49,7 +51,7 @@ class Download:
 		self.duration = program["duration"]
 		self.onProgress = onProgress
 		self.onFinished = onFinished
-		self.stopped = False
+		self.discarded = False  # Stopped or failed, a part of a video can not be played.
 		self.container = eConsoleAppContainer()
 		self.container.dataAvail.append(self.output)
 		self.container.appClosed.append(self.finished)
@@ -62,30 +64,35 @@ class Download:
 			self.finished(-1)
 
 	def output(self, data):
+		if self.discarded:
+			return
 		text = data.decode("utf-8", "ignore")
 		for name in ("Duration: ", "time="):
-			found = search(rf"{name}(\d+):(\d+):([\d.]+)", text)
+			found = search(rf"{name}([\d:.]+)", text)
 			if found:
-				seconds = int(found.group(1)) * 3600 + int(found.group(2)) * 60 + float(found.group(3))
+				seconds = api.toSeconds(found.group(1))
 				if name != "time=":
 					self.duration = seconds
 				elif self.duration:
 					self.onProgress(min(100, 100 * seconds / self.duration))
 
 	def finished(self, result):
-		if not self.stopped:
+		if not self.discarded:
+			if result != 0:
+				self.discarded = True
+				self.removeFiles()
 			self.onFinished(result == 0)
 
 	def extrasSaved(self, _result):
-		if self.stopped:
+		if self.discarded:
 			self.removeFiles()
 
 	def stop(self):
-		self.stopped = True
+		self.discarded = True
 		self.container.sendCtrlC()
 		self.removeFiles()
 
 	def removeFiles(self):
-		for extension in ("mp4", "srt", "jpg", "txt"):
+		for extension in EXTENSIONS:
 			if exists(f"{self.path}.{extension}"):
 				unlink(f"{self.path}.{extension}")

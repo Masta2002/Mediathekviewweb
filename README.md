@@ -17,9 +17,13 @@ Search and play the programs of the German, Austrian and Swiss public broadcaste
 It uses the search of [mediathekviewweb.de](https://mediathekviewweb.de).
 
 - **Search:** in all channels or in one of them
-- **Browse:** the newest programs of all channels or of one of them
-- **Playback:** in up to three qualities
+- **Browse:** the newest programs of all channels or of one of them, movies, series and documentaries
+- **Filter:** by language and audio description, many programs are listed more than once
+- **Playback:** in up to three qualities, continues where you stopped
+- **Lists:** favorites, last played, last searches
+- **TMDb:** the INFO key searches the title in the plugin TMDb
 - **Download:** with `ffmpeg`, on request with cover, subtitles and description
+- **Skins:** for HD, FHD and WQHD, the look can be changed without a restart
 
 Package: `enigma2-plugin-extensions-mediathekviewweb`
 
@@ -106,6 +110,7 @@ This plugin is released under GPLv3. See [LICENSE](https://www.gnu.org/licenses/
 
 **🧑‍💻 Author**
 - Original idea and created by **CommanderData2338**
+- Ideas and code for favorites, history, filters, TMDb and resume: **adolar01**
 
 **Special thanks**
 - All contributors and testers

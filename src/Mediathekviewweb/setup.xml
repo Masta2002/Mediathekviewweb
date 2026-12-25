@@ -4,7 +4,9 @@
 		<item level="0" text="Always use the look of the plugin" description="Do not use the screen of the skin, if it has one for this plugin.">config.plugins.MVW.INTSKIN</item>
 		<item level="0" text="Show future programs" description="Also list programs that will be available later.">config.plugins.MVW.FUTURE</item>
 		<item level="0" text="Play the best quality" description="Start the playback without asking for the quality.">config.plugins.MVW.AUTOPLAY</item>
-		<item level="0" text="Remember the position" description="Continue a program where you stopped it.">config.plugins.MVW.SaveResumePoint</item>
+		<item level="0" text="Continue where you stopped" description="The position of a program is remembered. 'ask' shows a question at the start of the playback.">config.plugins.MVW.Resume</item>
+		<item level="0" text="Audio description" description="Many programs are listed twice, with and without audio description.">config.plugins.MVW.AudioDescription</item>
+		<item level="0" text="Language" description="The language is recognized by the channel, the title and the description. It can be wrong.">config.plugins.MVW.Language</item>
 		<item level="0" text="Download folder" description="Press OK to select the folder.">config.plugins.MVW.savetopath</item>
 		<item level="0" text="Download the subtitles" description="Save the subtitles as an srt file beside the video.">config.plugins.MVW.UT_DL</item>
 		<item level="0" text="Download the cover" description="Save the picture beside the video.">config.plugins.MVW.COVER_DL</item>
