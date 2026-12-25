@@ -1,0 +1,354 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the Mediathekviewweb package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Mediathekviewweb\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-25 19:04+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#, python-format
+msgid "%d hidden"
+msgstr ""
+
+msgid "A download is running. Stop it and close the plugin?"
+msgstr ""
+
+msgid "A download is running. The new look is used the next time you open the plugin."
+msgstr ""
+
+msgid "Add favorite"
+msgstr ""
+
+msgid "Add or remove a favorite"
+msgstr ""
+
+msgid "All channels"
+msgstr ""
+
+msgid "Also list programs that will be available later."
+msgstr ""
+
+msgid "Always use the look of the plugin"
+msgstr ""
+
+msgid "Audio description"
+msgstr ""
+
+msgid "Back"
+msgstr ""
+
+msgid "Black Glass"
+msgstr ""
+
+msgid "BlackGrey MiniTV"
+msgstr ""
+
+msgid "BlackGrey Transparent"
+msgstr ""
+
+msgid "BlackYellow MiniTV"
+msgstr ""
+
+msgid "BlackYellow Transparent"
+msgstr ""
+
+msgid "BrightBlue MiniTV"
+msgstr ""
+
+msgid "BrightBlue Transparent"
+msgstr ""
+
+msgid "BrownBlue MiniTV"
+msgstr ""
+
+msgid "BrownBlue Transparent"
+msgstr ""
+
+msgid "Browse a channel"
+msgstr ""
+
+msgid "Browse all channels"
+msgstr ""
+
+msgid "Chamoisee Glass"
+msgstr ""
+
+msgid "Clear this list"
+msgstr ""
+
+msgid "Clear this list?"
+msgstr ""
+
+msgid "Close"
+msgstr ""
+
+msgid "Colors and layout"
+msgstr ""
+
+#, python-format
+msgid "Continue at %s?"
+msgstr ""
+
+msgid "Continue where you stopped"
+msgstr ""
+
+msgid "DarkBlue MiniTV"
+msgstr ""
+
+msgid "DarkBlue Transparent"
+msgstr ""
+
+msgid "Description: page down"
+msgstr ""
+
+msgid "Description: page up"
+msgstr ""
+
+msgid "Do not use the screen of the skin, if it has one for this plugin."
+msgstr ""
+
+msgid "Documentaries"
+msgstr ""
+
+msgid "Download"
+msgstr ""
+
+msgid "Download folder"
+msgstr ""
+
+msgid "Download the cover"
+msgstr ""
+
+msgid "Download the subtitles"
+msgstr ""
+
+msgid "Downloads need ffmpeg. Install it now?"
+msgstr ""
+
+msgid "English"
+msgstr ""
+
+msgid "Favorites"
+msgstr ""
+
+msgid "Filter"
+msgstr ""
+
+msgid "French"
+msgstr ""
+
+msgid "German"
+msgstr ""
+
+msgid "High"
+msgstr ""
+
+msgid "Installation of ffmpeg"
+msgstr ""
+
+msgid "Italian"
+msgstr ""
+
+msgid "Language"
+msgstr ""
+
+msgid "Last played"
+msgstr ""
+
+msgid "Last searches"
+msgstr ""
+
+msgid "Loading ..."
+msgstr ""
+
+msgid "Look of the plugin. 'MiniTV' shows the current channel beside the list."
+msgstr ""
+
+msgid "Low"
+msgstr ""
+
+msgid "MagentaBlue Glass"
+msgstr ""
+
+msgid "Many programs are listed twice, with and without audio description."
+msgstr ""
+
+msgid "MediathekViewWeb Settings"
+msgstr ""
+
+msgid "MediathekViewWeb does not answer."
+msgstr ""
+
+msgid "Medium"
+msgstr ""
+
+msgid "Move down a line"
+msgstr ""
+
+msgid "Move down a screen"
+msgstr ""
+
+msgid "Move up a line"
+msgstr ""
+
+msgid "Move up a screen"
+msgstr ""
+
+msgid "Movies"
+msgstr ""
+
+msgid "Next page"
+msgstr ""
+
+msgid "No entries found."
+msgstr ""
+
+msgid "Open or play the selected entry"
+msgstr ""
+
+msgid "PaleGreen Glass"
+msgstr ""
+
+msgid "Play the best quality"
+msgstr ""
+
+msgid "Please install the plugin TMDb."
+msgstr ""
+
+msgid "Polish"
+msgstr ""
+
+msgid "Press OK to select the folder."
+msgstr ""
+
+msgid "Programs of the public broadcasters"
+msgstr ""
+
+msgid "Quality of the download"
+msgstr ""
+
+msgid "Quality of the playback"
+msgstr ""
+
+msgid "Remove favorite"
+msgstr ""
+
+msgid "SapphireBlue Glass"
+msgstr ""
+
+msgid "Save the description"
+msgstr ""
+
+msgid "Save the description as a text file beside the video."
+msgstr ""
+
+msgid "Save the picture beside the video."
+msgstr ""
+
+msgid "Save the subtitles as an srt file beside the video."
+msgstr ""
+
+#, python-format
+msgid "Search in %s"
+msgstr ""
+
+msgid "Search in a channel"
+msgstr ""
+
+msgid "Search in all channels"
+msgstr ""
+
+msgid "Search the title in TMDb"
+msgstr ""
+
+msgid "Select the download folder"
+msgstr ""
+
+msgid "Series"
+msgstr ""
+
+msgid "Settings"
+msgstr ""
+
+msgid "Show future programs"
+msgstr ""
+
+msgid "Spanish"
+msgstr ""
+
+msgid "Start or stop a download"
+msgstr ""
+
+msgid "Start page"
+msgstr ""
+
+msgid "Start the playback without asking for the quality."
+msgstr ""
+
+msgid "Stop the download?"
+msgstr ""
+
+msgid "The download failed."
+msgstr ""
+
+#, python-format
+msgid ""
+"The download folder does not exist:\n"
+"%s"
+msgstr ""
+
+msgid "The download is finished."
+msgstr ""
+
+msgid "The language is recognized by the channel, the title and the description. It can be wrong."
+msgstr ""
+
+msgid "The position of a program is remembered. 'ask' shows a question at the start of the playback."
+msgstr ""
+
+msgid "The yellow key adds or removes a program."
+msgstr ""
+
+msgid "There is no stream for this program."
+msgstr ""
+
+msgid "This list is empty."
+msgstr ""
+
+msgid "all"
+msgstr ""
+
+msgid "ask"
+msgstr ""
+
+msgid "no"
+msgstr ""
+
+msgid "not German"
+msgstr ""
+
+msgid "only in Austria"
+msgstr ""
+
+msgid "only with audio description"
+msgstr ""
+
+msgid "subtitles"
+msgstr ""
+
+msgid "without audio description"
+msgstr ""
+
+msgid "yes"
+msgstr ""

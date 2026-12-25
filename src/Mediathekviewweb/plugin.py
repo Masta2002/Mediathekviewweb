@@ -1,13 +1,18 @@
-# -*- coding: UTF-8 -*-
+# Loaded at the start of enigma2: only the menu entry. ui.py is loaded when the plugin is opened.
 from Plugins.Plugin import PluginDescriptor
-from importlib import reload
+
+from . import _
 
 
 def main(session, **kwargs):
-	from . import mediathekviewweb
-	reload(mediathekviewweb)
-	session.open(mediathekviewweb.Mediathekviewweb)
+	from .ui import Mediathekviewweb
+
+	def closed(again=False):
+		if again:  # with another skin
+			session.openWithCallback(closed, Mediathekviewweb)
+
+	session.openWithCallback(closed, Mediathekviewweb)
 
 
 def Plugins(**kwargs):
-	return PluginDescriptor(name="Mediathekviewweb", description="Mediathekviewweb Plugin für Enigma2", where=[PluginDescriptor.WHERE_EXTENSIONSMENU, PluginDescriptor.WHERE_PLUGINMENU], icon="logo.png", fnc=main)
+	return [PluginDescriptor(name="Mediathekviewweb", description=_("Programs of the public broadcasters"), where=[PluginDescriptor.WHERE_EXTENSIONSMENU, PluginDescriptor.WHERE_PLUGINMENU], icon="logo.png", needsRestart=False, fnc=main)]
